@@ -1927,6 +1927,7 @@
         <div class="box">
           <h4>Steps to receive this service</h4>
           <div class="steps" id="serviceSteps"></div>
+          <p class="note" id="serviceProcessNote" hidden></p>
         </div>
         <div class="note">This information comes from the 2023 Citizen’s Charter. Please ask the responsible office to
           confirm current requirements, fees, and processing times.</div>
@@ -2139,6 +2140,9 @@
       qs('#serviceEligible').textContent = friendlyText(s.eligible) || 'Please ask the responsible office who may apply.';
       qs('#serviceRequirements').innerHTML = requirements.map(item => `<li class="${isHeading(item) ? 'heading' : ''}">${escapeHtml(item)}</li>`).join('') || '<li>No documents are listed for this service.</li>';
       qs('#serviceSteps').innerHTML = serviceSteps.length ? serviceSteps.map(renderStep).join('') : `<article class="step"><span class="step-num">1</span><div class="step-content"><div class="step-field"><small>What to do</small><p>${escapeHtml(friendlyText(s.processText) || 'Proceed to the responsible office for assistance.')}</p></div></div></article>`;
+      const processNote = qs('#serviceProcessNote');
+      processNote.textContent = s.processNote || '';
+      processNote.hidden = !s.processNote;
       qsa('[data-charter-link]').forEach(button => button.dataset.page = s.page);
       show('detailScreen');
     }
